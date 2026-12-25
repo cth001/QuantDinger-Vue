@@ -1,3 +1,12 @@
+<!-- Modified by QuantSquirrel branding migration V1.0. -->
+<div align="center"><img src="docs/brand/readme-banner.png" alt="QuantSquirrel" width="960"></div>
+
+# QuantSquirrel — 智能量化交易平台
+
+Independent derivative of QuantDinger by Open Byte Inc.; upstream Apache-2.0 LICENSE and NOTICE retained. No affiliation or endorsement implied. The following original documentation describes upstream, not QuantSquirrel hosted services.
+
+---
+
 <div align="center">
   <a id="top"></a>
   <p><a href="README.md">English</a> · <strong>简体中文</strong></p>

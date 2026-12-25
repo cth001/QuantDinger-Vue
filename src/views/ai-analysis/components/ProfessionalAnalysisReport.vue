@@ -66,7 +66,7 @@
       <article class="publication">
         <header class="publication-header">
           <div class="masthead">
-            <div class="imprint" dir="ltr"><strong>QuantDinger</strong><span>{{ $t('fastAnalysis.publication.imprint') }}</span></div>
+            <div class="imprint" dir="ltr"><strong>QuantSquirrel</strong><span>{{ $t('fastAnalysis.publication.imprint') }}</span></div>
             <time v-if="report.generated_at || dataAsOf">{{ dateLabel(report.generated_at || dataAsOf) }}</time>
           </div>
           <div class="security-line">

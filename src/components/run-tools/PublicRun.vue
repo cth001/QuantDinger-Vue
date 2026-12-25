@@ -3,7 +3,7 @@
     <header class="rp-top">
       <div class="rp-wrap rp-row">
         <a class="rp-brand" :href="visitUrl" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">
-          <img src="@/assets/slogo.png" alt="">QuantDinger
+          <img src="@/assets/slogo.png" alt="">QuantSquirrel
         </a>
         <span class="rp-kicker">{{ $t('runTools.public') }}</span>
         <span class="rp-read">

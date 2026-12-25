@@ -71,12 +71,12 @@
                 <a :href="menuFooterConfig.contact.feature_request_url" target="_blank" rel="noopener noreferrer">{{ $t('menu.footer.featureRequest') }}</a>
               </div>
             </div>
-            <div class="support-block">
+            <div class="support-block" v-if="menuFooterConfig.contact.email || menuFooterConfig.contact.live_chat_url">
               <div class="support-title">{{ $t('menu.footer.getSupport') }}</div>
               <div class="support-links">
-                <a :href="'mailto:' + menuFooterConfig.contact.email">{{ $t('menu.footer.email') }}</a>
-                <span class="separator">|</span>
-                <a :href="menuFooterConfig.contact.live_chat_url" target="_blank" rel="noopener noreferrer">{{ $t('menu.footer.liveChat') }}</a>
+                <a v-if="menuFooterConfig.contact.email" :href="'mailto:' + menuFooterConfig.contact.email">{{ $t('menu.footer.email') }}</a>
+                <span v-if="menuFooterConfig.contact.email && menuFooterConfig.contact.live_chat_url" class="separator">|</span>
+                <a v-if="menuFooterConfig.contact.live_chat_url" :href="menuFooterConfig.contact.live_chat_url" target="_blank" rel="noopener noreferrer">{{ $t('menu.footer.liveChat') }}</a>
               </div>
             </div>
           </div>
@@ -181,9 +181,9 @@
         <div class="footer-section">
           <div class="section-title">{{ $t('menu.footer.getSupport') }}</div>
           <div class="section-links">
-            <a :href="'mailto:' + menuFooterConfig.contact.email">{{ $t('menu.footer.email') }}</a>
+            <a v-if="menuFooterConfig.contact.email" :href="'mailto:' + menuFooterConfig.contact.email">{{ $t('menu.footer.email') }}</a>
             <span class="separator">|</span>
-            <a :href="menuFooterConfig.contact.live_chat_url" target="_blank">{{ $t('menu.footer.liveChat') }}</a>
+            <a v-if="menuFooterConfig.contact.live_chat_url" :href="menuFooterConfig.contact.live_chat_url" target="_blank">{{ $t('menu.footer.liveChat') }}</a>
           </div>
         </div>
 

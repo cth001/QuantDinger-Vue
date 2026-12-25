@@ -18,13 +18,7 @@
         class="brand-identity__wide brand-identity__wide--base"
         alt=""
       >
-      <img
-        v-if="isDark && !wideLogo"
-        :src="resolvedWideLogo"
-        class="brand-identity__wide brand-identity__wide--dark-wordmark"
-        alt=""
-        aria-hidden="true"
-      >
+
     </span>
     <img
       v-else
@@ -37,8 +31,9 @@
 </template>
 
 <script>
-import bundledWideLogo from '@/assets/logo.png'
-import bundledMark from '@/assets/slogo.png'
+const bundledWideLogo = '/brand/logo-light.svg'
+const bundledDarkLogo = '/brand/logo-dark.svg'
+const bundledMark = '/brand/symbol.svg'
 
 export default {
   name: 'BrandIdentity',
@@ -69,7 +64,7 @@ export default {
       return this.theme === 'dark' || this.theme === 'realdark'
     },
     resolvedWideLogo () {
-      return this.compact ? '' : (this.wideLogo || bundledWideLogo)
+      return this.compact ? '' : (this.wideLogo || (this.isDark ? bundledDarkLogo : bundledWideLogo))
     },
     resolvedCompactLogo () {
       return this.compact ? this.compactLogo : ''
@@ -120,11 +115,11 @@ export default {
 }
 
 .brand-identity--light .brand-identity__mark--bundled {
-  filter: drop-shadow(0 0 0.8px rgba(15, 23, 42, 0.82));
+  filter: none;
 }
 
 .brand-identity--dark .brand-identity__mark--bundled {
-  filter: drop-shadow(0 0 0.8px rgba(255, 255, 255, 0.78));
+  filter: none;
 }
 
 .brand-identity__wide {
@@ -146,7 +141,7 @@ export default {
 }
 
 .brand-identity--dark .brand-identity__wide-shell--bundled .brand-identity__wide--base {
-  filter: drop-shadow(0 0 0.7px rgba(255, 255, 255, 0.92));
+  filter: none;
 }
 
 .brand-identity__wide--dark-wordmark {

@@ -15,6 +15,8 @@ import './global.less' // global style
 import './qd-layout-dark-override.less'
 import './mobile-responsive.less'
 import './styles/workspace-system.less'
+import './brand/design-tokens.css'
+import './brand/brand-theme.css'
 import './styles/desktop.less'
 
 Vue.config.productionTip = false

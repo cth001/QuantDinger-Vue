@@ -122,7 +122,7 @@
             <div class="market-share__link-icon"><a-icon type="link" /></div>
             <div class="market-share__link-summary">
               <strong>{{ detail && detail.name }}</strong>
-              <span>{{ assetTypeLabel }} · QuantDinger</span>
+              <span>{{ assetTypeLabel }} · QuantSquirrel</span>
             </div>
           </div>
           <a-input :value="shareUrl" :aria-label="$t('community.share.linkTitle')" read-only class="market-share__link-input">
@@ -711,7 +711,7 @@ export default {
       ctx.fillText(this.$t('community.share.noChartData'), centerX, y + 238)
       ctx.font = '700 16px Arial, sans-serif'
       ctx.fillStyle = this.hexToRgba(palette.accent, this.isDarkTheme ? 0.72 : 0.82)
-      ctx.fillText('QuantDinger', centerX, y + 274)
+      ctx.fillText('QuantSquirrel', centerX, y + 274)
       ctx.textAlign = 'left'
       ctx.restore()
     },
@@ -760,7 +760,7 @@ export default {
       ctx.fillRect(0, 0, 14, CARD_HEIGHT)
       ctx.fillStyle = palette.text
       ctx.font = '600 28px Arial, sans-serif'
-      ctx.fillText('QuantDinger', 50, 58)
+      ctx.fillText('QuantSquirrel', 50, 58)
       ctx.fillStyle = palette.muted
       ctx.font = '600 19px Arial, sans-serif'
       ctx.fillText(this.$t('community.share.marketLabel'), 1000, 56)
@@ -808,7 +808,7 @@ export default {
       const disclaimer = this.wrapCanvasText(ctx, this.disclaimer, 920, 2)
       disclaimer.forEach((line, index) => ctx.fillText(line, 50, 620 + index * 22))
       ctx.textAlign = 'right'
-      ctx.fillText('quantdinger.com', 1150, 640)
+      ctx.fillText('QuantSquirrel', 1150, 640)
       ctx.textAlign = 'left'
     }
   }

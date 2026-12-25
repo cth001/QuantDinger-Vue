@@ -13,9 +13,6 @@
           <h1>{{ $t('user.login.hero.title') }}</h1>
           <p>{{ $t('user.login.hero.subtitle') }}</p>
         </div>
-        <div class="brand-art">
-          <market-landscape />
-        </div>
       </section>
 
       <section class="access-panel">
@@ -59,7 +56,6 @@
 <script>
 import { mapState } from 'vuex'
 import { TOGGLE_NAV_THEME } from '@/store/mutation-types'
-import MarketLandscape from './MarketLandscape.vue'
 import SelectLang from '@/components/SelectLang'
 import BrandIdentity from '@/components/BrandIdentity'
 import defaultSettings from '@/config/defaultSettings'
@@ -68,7 +64,6 @@ import { controlPalette } from '@/components/SettingDrawer/themeColor'
 export default {
   name: 'UserLayout',
   components: {
-    MarketLandscape,
     SelectLang,
     BrandIdentity
   },
@@ -91,7 +86,7 @@ export default {
       return (this.brandConfig && this.brandConfig.app_name) || defaultSettings.title
     },
     loginRemoteLogo () {
-      return (this.brandConfig && this.brandConfig.logos && this.brandConfig.logos.dark) || ''
+      return (this.brandConfig && this.brandConfig.logos && this.brandConfig.logos.dark) || '/brand/logo-hero.svg'
     }
   },
   methods: {
@@ -138,7 +133,7 @@ export default {
   flex-direction: column;
   padding: clamp(24px, 4vh, 54px) var(--brand-gutter) 0;
   overflow: hidden;
-  background: #0b0b0b;
+  background: #081525 url('/brand/login-desktop.svg') center / cover no-repeat;
   color: #fff;
   border-inline-end: 1px solid rgba(255,255,255,.08);
 }
@@ -151,7 +146,7 @@ export default {
   ::v-deep .brand-identity__wide {
     width: auto !important;
     height: 54px !important;
-    max-width: 204px !important;
+    max-width: 240px !important;
     max-height: 54px !important;
   }
 }

@@ -1,0 +1,9 @@
+/* QuantSquirrel V1.0: approved brand palette; no market-color overrides. */
+:root { --qd-page: var(--qs-platinum-white); --qd-heading: var(--qs-midnight-navy); --qd-text: var(--qs-midnight-navy); }
+body.dark, body.realdark {
+  --qd-page: var(--qs-midnight-navy); --qd-side: var(--qs-midnight-navy);
+  --qd-surface: var(--qs-institutional-blue); --qd-surface-subtle: #193452;
+  --qd-surface-hover: #203e60; --qd-selected: #28496d; --qd-border: #34516e;
+  --qd-heading: var(--qs-platinum-white); --qd-text: var(--qs-platinum-white);
+  --qd-text-secondary: #C4D1DF; --qd-text-muted: #A5B8CC;
+}

@@ -18,7 +18,7 @@ export default {
   computed: {
     locale () {
       const { title } = this.$route.meta
-      title && (setDocumentTitle(`${i18nRender(title)} - ${domTitle}`))
+      title && (setDocumentTitle(`${i18nRender(title)} - ${(this.$store.state.brand.config || {}).app_name || domTitle}`))
 
       return this.$i18n.getLocaleMessage(this.$store.getters.lang).antLocale
     },
@@ -34,6 +34,7 @@ export default {
     theme: {
       handler (val) {
         const dark = val === 'dark' || val === 'realdark'
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light'
         document.documentElement.style.colorScheme = dark ? 'dark' : 'light'
         if (dark) {
           document.body.classList.add('dark')

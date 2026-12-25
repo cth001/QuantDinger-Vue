@@ -187,7 +187,7 @@
           ]"
         >
           <div class="avatar">
-            <img v-if="msg.role === 'assistant'" class="message-brand-logo" src="@/assets/slogo.png" alt="QuantDinger">
+            <img v-if="msg.role === 'assistant'" class="message-brand-logo" src="@/assets/slogo.png" alt="QuantSquirrel">
             <a-avatar v-else :size="32" :src="$store.getters.avatar" :alt="$store.getters.nickname" icon="user" />
           </div>
           <div class="bubble">
@@ -213,7 +213,7 @@
             >
               <div v-if="msg.report && !isReportExpanded(msg)" class="report-artifact-summary">
                 <div class="report-artifact-summary__top">
-                  <span dir="ltr"><img src="@/assets/slogo.png" alt="">QuantDinger <small>{{ $t('fastAnalysis.publication.imprint') }}</small></span>
+                  <span dir="ltr"><img src="@/assets/slogo.png" alt="">QuantSquirrel <small>{{ $t('fastAnalysis.publication.imprint') }}</small></span>
                   <strong dir="ltr">{{ reportTargetLabel(msg) }}</strong>
                 </div>
                 <h3 v-if="reportHeadline(msg)"><ResearchText :value="reportHeadline(msg)" /></h3>
@@ -965,7 +965,7 @@ export default {
         noSymbol: t('noSymbol', 'No symbol selected'),
         estimatedCost: t('estimatedCost', 'Estimated cost'),
         scheduleCurrent: t('scheduleCurrent', 'Schedule analysis'),
-        welcomeTitle: t('welcomeTitle', 'Control QuantDinger with plain language'),
+        welcomeTitle: t('welcomeTitle', 'Control QuantSquirrel with plain language'),
         welcomeDesc: t('welcomeDesc', 'Ask about markets, explain logs, draft strategies, or attach a chart screenshot.'),
         researchWelcomeTitle: t('researchWelcomeTitle', this.isZh ? '今天想研究什么？' : 'What are you researching?'),
         researchWelcomeDesc: t('researchWelcomeDesc', this.isZh ? '分析标的、比较走势、研究事件，或制定交易计划。' : 'Analyze a symbol, compare markets, research events, or build a trading plan.'),

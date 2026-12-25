@@ -1,0 +1,42 @@
+/* QuantSquirrel 1.0 | approved palette; proposed UI semantics */
+:root {
+  --qs-midnight-navy: #081525;
+  --qs-institutional-blue: #142D4E;
+  --qs-brand-coral: #F18A9B;
+  --qs-intelligence-teal: #48C7C5;
+  --qs-platinum-white: #F5F7FA;
+  --qs-market-up: #167548;
+  --qs-market-down: #B4233A;
+  --qs-market-up-on-dark: #65DCA0;
+  --qs-market-down-on-dark: #FF8391;
+  --qs-market-neutral: #8292A6;
+  --qs-font-sans: Inter, system-ui, -apple-system, "Segoe UI", "Noto Sans SC", sans-serif;
+  --qs-font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --qs-radius-sm: 4px;
+  --qs-radius-md: 8px;
+  --qs-radius-lg: 16px;
+  --qs-space-4: 4px;
+  --qs-space-8: 8px;
+  --qs-space-12: 12px;
+  --qs-space-16: 16px;
+  --qs-space-24: 24px;
+  --qs-space-32: 32px;
+  --qs-space-48: 48px;
+  --qs-space-64: 64px;
+}
+[data-theme="dark"] {
+  --qs-background: #081525;
+  --qs-surface: #142D4E;
+  --qs-text: #F5F7FA;
+  --qs-accent: #48C7C5;
+  --qs-brand: #F18A9B;
+  --qs-text-on-accent: #081525;
+}
+[data-theme="light"] {
+  --qs-background: #F5F7FA;
+  --qs-surface: #FFFFFF;
+  --qs-text: #081525;
+  --qs-accent: #142D4E;
+  --qs-brand: #F18A9B;
+  --qs-text-on-accent: #F5F7FA;
+}

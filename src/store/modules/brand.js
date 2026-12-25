@@ -1,6 +1,6 @@
 import { getBrandConfig } from '@/api/brand'
 
-const DEFAULT_COPYRIGHT = 'Copyright 2025-2026 QuantDinger. All rights reserved.'
+const DEFAULT_COPYRIGHT = 'QuantSquirrel | Powered by QuantDinger | Copyright 2025-2026 QuantDinger. All rights reserved.'
 
 function normalizeCopyright (value) {
   const text = String(value || '').trim()
@@ -15,7 +15,7 @@ function normalizeCopyright (value) {
  * yet (or fails entirely).
  */
 const DEFAULT_BRAND = {
-  app_name: 'QuantDinger',
+  app_name: 'QuantSquirrel',
   copyright: DEFAULT_COPYRIGHT,
   logos: {
     light: '',
@@ -24,18 +24,12 @@ const DEFAULT_BRAND = {
     favicon: ''
   },
   contact: {
-    email: 'support@quantdinger.com',
-    support_url: 'https://t.me/quantdinger',
-    feature_request_url: 'https://github.com/OpenByteInc/QuantDinger/issues',
-    live_chat_url: 'https://t.me/quantdinger'
+    email: '',
+    support_url: 'https://github.com/cth001/QuantDinger/issues',
+    feature_request_url: 'https://github.com/cth001/QuantDinger/issues',
+    live_chat_url: ''
   },
-  social_accounts: [
-    { name: 'GitHub', icon: 'github', url: 'https://github.com/OpenByteInc/QuantDinger' },
-    { name: 'X', icon: 'x', url: 'https://x.com/quantdinger_en' },
-    { name: 'Discord', icon: 'discord', url: 'https://discord.com/invite/tyx5B6TChr' },
-    { name: 'Telegram', icon: 'telegram', url: 'https://t.me/quantdinger' },
-    { name: 'YouTube', icon: 'youtube', url: 'https://youtube.com/@quantdinger' }
-  ],
+  social_accounts: [{ name: 'GitHub', icon: 'github', url: 'https://github.com/cth001/QuantDinger' }],
   legal: {
     user_agreement_url: '',
     user_agreement_text: '',
@@ -86,19 +80,19 @@ function applyBrandToDocument (data) {
     document.title = data.app_name
   }
   const faviconUrl = data && data.logos && data.logos.favicon
-  if (faviconUrl) {
+  {
     let link = document.querySelector("link[rel~='icon']")
     if (!link) {
       link = document.createElement('link')
       link.setAttribute('rel', 'icon')
       document.head.appendChild(link)
     }
-    link.setAttribute('href', faviconUrl)
+    link.setAttribute('href', faviconUrl || '/brand/favicon.ico')
   }
 }
 
 const cachedBrand = readCachedBrand()
-const initialBrand = normalizeBrand(cachedBrand || DEFAULT_BRAND)
+const initialBrand = normalizeBrand(cachedBrand && cachedBrand.app_name !== 'QuantDinger' ? cachedBrand : DEFAULT_BRAND)
 // Apply cached brand to <title>/<favicon> immediately on module load so the
 // browser tab matches the deployment before the brand-config request returns.
 applyBrandToDocument(initialBrand)

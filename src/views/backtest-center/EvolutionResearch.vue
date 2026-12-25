@@ -143,7 +143,12 @@ export default {
       const visible = (Array.isArray(items) ? items : [items]).filter(item => item && !this.hiddenCurves.includes(Number(item.seriesId)))
       if (!visible.length) return ''
       const escape = echarts.format.encodeHTML
-      const date = new Intl.DateTimeFormat(this.$i18n.locale, { year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(visible[0].value[0]))
+      const value = visible[0].value[0]
+      const isCalendarDate = typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value)
+      // Date-only equity observations are calendar dates, not local instants.
+      const date = new Intl.DateTimeFormat(this.$i18n.locale, {
+        year: 'numeric', month: '2-digit', day: '2-digit', ...(isCalendarDate ? { timeZone: 'UTC' } : {})
+      }).format(new Date(value))
       return `<strong>${escape(date)}</strong>` + visible.map(item => `<div style="display:flex;align-items:center;gap:16px;margin-top:6px"><span>${item.marker || ''}${escape(item.seriesName)}</span><b style="margin-inline-start:auto;font-variant-numeric:tabular-nums">${this.signed(item.value[1])}%</b></div>`).join('')
     },
     resize () { if (this.chart) this.chart.resize() },

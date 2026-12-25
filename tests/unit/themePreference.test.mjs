@@ -19,11 +19,11 @@ const drawerSource = fs.readFileSync(drawerPath, 'utf8')
 const indexPath = fileURLToPath(new URL('../../index.html', import.meta.url))
 const indexSource = fs.readFileSync(indexPath, 'utf8')
 
-test('the initial loading screen and workspace share the light silver default', () => {
+test('the initial loading screen and workspace share the QuantSquirrel default', () => {
   assert.equal(defaultSettings.navTheme, 'light')
-  assert.equal(defaultSettings.primaryColor, '#E6E6E6')
-  assert.equal(resolvePrimaryColor(undefined, defaultSettings.navTheme), '#303030')
-  assert.equal(resolvePrimaryColor(undefined, 'realdark'), '#E6E6E6')
+  assert.equal(defaultSettings.primaryColor, '#48C7C5')
+  assert.equal(resolvePrimaryColor(undefined, defaultSettings.navTheme), '#142D4E')
+  assert.equal(resolvePrimaryColor(undefined, 'realdark'), '#48C7C5')
   assert.equal(resolvePrimaryColor('#e6e6e6', 'light'), '#303030')
   for (const theme of ['light', 'realdark']) {
     assert.equal(resolvePrimaryColor('#1890FF', theme), '#1890FF')
@@ -34,9 +34,12 @@ test('the initial loading screen and workspace share the light silver default', 
   assert.match(preferenceSource, /return DEFAULT_PRIMARY_COLOR/)
 })
 
-test('Dinger controls and path stay neutral while gains and losses remain distinct', () => {
+test('Dinger controls stay neutral with saved silver; brand gains and losses remain distinct', () => {
   for (const theme of ['realdark', 'light']) {
-    const palette = dingerPalette(resolvePrimaryColor(null, theme), theme === 'light')
+    const palette = dingerPalette(resolvePrimaryColor('#E6E6E6', theme), theme === 'light')
+    const branded = dingerPalette(resolvePrimaryColor(null, theme), theme === 'light')
+    assert.notEqual(branded.surface.up, branded.surface.down)
+    assert.notEqual(branded.upText, branded.downText)
     for (const value of [palette.css['--dg-active'], palette.css['--dg-fill'], palette.path]) {
       assert.match(value, /^#([0-9a-f]{2})\1\1$/)
     }
@@ -79,11 +82,11 @@ test('first paint respects saved modes and colors and tolerates unavailable pref
     runInNewContext(script, { document: { documentElement }, window: { localStorage } })
     return [result.mode, result['--qd-loading-accent']]
   }
-  const fresh = ['qd-loading-light', '#303030']
+  const fresh = ['qd-loading-light', '#142D4E']
   assert.deepEqual(firstPaint({}), fresh)
   assert.deepEqual(firstPaint(null), fresh)
   assert.deepEqual(firstPaint({ nav_theme: '"unknown"', color: '"invalid"' }), fresh)
-  assert.deepEqual(firstPaint({ nav_theme: '"realdark"' }), ['qd-loading-dark', '#E6E6E6'])
+  assert.deepEqual(firstPaint({ nav_theme: '"realdark"' }), ['qd-loading-dark', '#48C7C5'])
   assert.deepEqual(firstPaint({ nav_theme: '"dark"', color: '"#13c2c2"' }), ['qd-loading-dark', '#13C2C2'])
   assert.deepEqual(firstPaint({ nav_theme: '"light"', 'qd-ui-primary-color': '"#1890FF"', color: '"#13C2C2"' }), ['qd-loading-light', '#1890FF'])
 })
